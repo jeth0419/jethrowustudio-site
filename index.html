@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-title-en="Jethro Wu Studio — Photography · Video · Design" data-title-de="Jethro Wu Studio — Fotografie · Video · Design">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jethro Wu Studio — Photography · Video · Design</title>
+<meta name="description" content="Jethro Wu, content creator in Bremen: photography, video, social media and design. Open to Werkstudent roles and freelance projects.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- ==========================================================
+     Jethro Wu Studio — page content
+     Every text appears twice: data-l="en" and data-l="de".
+     The DE/EN button switches which one shows.
+     ========================================================== -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Jethro Wu<small>Studio</small></a>
+    <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-de="Hauptnavigation">
+      <a href="#about"><span data-l="en">About</span><span data-l="de">Über mich</span></a>
+      <a href="#gallery"><span data-l="en">Gallery</span><span data-l="de">Galerie</span></a>
+      <a href="#contact"><span data-l="en">Contact</span><span data-l="de">Kontakt</span></a>
+      <button class="pill" id="lang" type="button"><span data-l="en">DE</span><span data-l="de">EN</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO — put your looping cover video at images/hero.mp4 (and optional fallback still at images/hero.jpg) -->
+  <section class="hero">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b2747"/><stop offset=".55" stop-color="#a65b78"/><stop offset=".82" stop-color="#f19a5b"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1060" cy="590" r="96" fill="#ffd8a0"/>
+      <path d="M0 600C220 520 380 560 560 530C760 495 900 560 1100 540C1300 520 1450 560 1600 540V900H0Z" fill="#7d5a7e" opacity=".8"/>
+      <path d="M0 665C200 615 420 655 640 625C860 595 1040 655 1260 635C1420 620 1520 645 1600 635V900H0Z" fill="#4a3a63"/>
+      <path d="M0 900V740H70V700L105 672L140 700V740H190V690H250V740H300V715L340 685L380 715V748C600 735 900 760 1200 742H1260V705H1310V680H1350V742H1420V712L1460 684L1500 712V744H1600V900Z" fill="#221b34"/>
+    </svg>
+    <img class="hero-media" src="images/hero.jpg" alt="Jethro Wu sitting on an alpine ridge at sunrise in the Dolomites" data-alt-en="Jethro Wu sitting on an alpine ridge at sunrise in the Dolomites" data-alt-de="Jethro Wu sitzt bei Sonnenaufgang auf einem Bergkamm in den Dolomiten" fetchpriority="high">
+    <video class="hero-media" id="heroVideo" src="images/hero.mp4" poster="images/hero.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="vf">
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      <button class="rec" id="recBtn" type="button" aria-pressed="false" aria-label="Pause viewfinder and background video" data-aria-en="Pause viewfinder and background video" data-aria-de="Sucher und Hintergrundvideo pausieren"><span id="recLabel">REC</span></button>
+      <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+    </div>
+    <div class="hero-text">
+      <div class="wrap">
+        <p class="what"><span data-l="en">Photography · Video · Design</span><span data-l="de">Fotografie · Video · Design</span></p>
+        <h1>Jethro Wu<span class="rec-dot"></span></h1>
+        <p class="where"><span data-l="en">Content creator based in Bremen.</span><span data-l="de">Content Creator in Bremen.</span></p>
+        <a class="btn" href="#work"><span data-l="en">See my work</span><span data-l="de">Meine Arbeiten</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WORK — the six tiles are built by script.js from the PROJECTS list -->
+  <section class="band" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span data-l="en">Work</span><span data-l="de">Arbeiten</span></h2>
+        <p><span data-l="en">Six projects. Open one to see what I did and how.</span><span data-l="de">Sechs Projekte. Öffne eins, um zu sehen, was ich gemacht habe und wie.</span></p>
+      </div>
+      <div class="grid" id="tiles"></div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT -->
+  <section class="band reveal" id="about">
+    <div class="wrap about">
+      <figure class="frame portrait" style="margin:0">
+        <span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><small>images/portrait.jpg</small></span>
+        <img src="images/portrait.jpg" alt="Portrait of Jethro Wu" data-alt-en="Portrait of Jethro Wu" data-alt-de="Porträt von Jethro Wu" loading="lazy">
+      </figure>
+      <div>
+        <h2><span data-l="en">About</span><span data-l="de">Über mich</span></h2>
+        <p class="story" data-l="en">I'm Jethro, a photographer, videographer and designer based in Bremen. Most of my favorite work comes from traveling alone: everywhere there are places people call home, and I try to capture those small pieces of life as they are. I've filmed commercial reels, photographed international conferences and run Instagram accounts, and I work in English, German and Mandarin.</p>
+        <p class="story" data-l="de">Ich bin Jethro, Fotograf, Videograf und Designer in Bremen. Meine liebsten Bilder entstehen, wenn ich allein reise: Überall gibt es Orte, die Menschen ihr Zuhause nennen, und ich versuche, diese kleinen Ausschnitte des Lebens so festzuhalten, wie sie sind. Ich habe Werbe-Reels gedreht, internationale Konferenzen fotografiert und Instagram-Accounts betreut, und ich arbeite auf Englisch, Deutsch und Mandarin.</p>
+        <ul class="services">
+          <li><b><span data-l="en">Photography</span><span data-l="de">Fotografie</span></b><span data-l="en">Events and travel</span><span data-l="de">Events und Reisen</span></li>
+          <li><b>Video</b><span data-l="en">Commercial reels and music videos</span><span data-l="de">Werbe-Reels und Musikvideos</span></li>
+          <li><b>Social Media</b><span data-l="en">Account management and content</span><span data-l="de">Accountbetreuung und Content</span></li>
+          <li><b>Design</b><span data-l="en">Graphic design</span><span data-l="de">Grafikdesign</span></li>
+        </ul>
+        <ul class="chips" aria-label="Languages and tools" data-aria-en="Languages and tools" data-aria-de="Sprachen und Tools">
+          <li>English</li><li>Deutsch C1</li><li>中文 Mandarin</li>
+          <li>DaVinci Resolve</li><li>Adobe</li><li>Affinity</li><li>CapCut</li><li>Canva</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALLERY — images/gallery-1.jpg … gallery-6.jpg -->
+  <section class="band gallery-band reveal" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span data-l="en">Gallery</span><span data-l="de">Galerie</span></h2>
+        <div class="arrows">
+          <button class="ico" id="gPrev" type="button" aria-label="Previous photos" data-aria-en="Previous photos" data-aria-de="Vorherige Fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="ico" id="gNext" type="button" aria-label="Next photos" data-aria-en="Next photos" data-aria-de="Nächste Fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery" data-aria-en="Photo gallery" data-aria-de="Fotogalerie"></div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section class="band contact reveal" id="contact">
+    <div class="wrap">
+      <h2><span data-l="en">Open to Werkstudent roles and freelance projects<span class="rec-dot"></span></span><span data-l="de">Offen für Werkstudentenstellen und freie Projekte<span class="rec-dot"></span></span></h2>
+      <p class="sub"><span data-l="en">Photography, video and social media, in Bremen, Hamburg or remote.</span><span data-l="de">Fotografie, Video und Social Media, in Bremen, Hamburg oder remote.</span></p>
+      <div class="mail">
+        <a href="mailto:jethro0419wu@gmail.com">jethro0419wu@gmail.com</a>
+        <button class="pill" id="copy" type="button"><span data-l="en">Copy</span><span data-l="de">Kopieren</span></button>
+      </div>
+      <div class="socials">
+        <!-- Once ready, add href="https://..." target="_blank" rel="noopener", remove aria-disabled="true", and remove <small> -->
+        <a aria-disabled="true">Instagram <small>(<span data-l="en">link to add</span><span data-l="de">Link folgt</span>)</small></a>
+        <a aria-disabled="true">LinkedIn <small>(<span data-l="en">link to add</span><span data-l="de">Link folgt</span>)</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Jethro Wu</span>
+    <nav aria-label="Legal" data-aria-en="Legal" data-aria-de="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- PROJECT POP-UP — filled by script.js when a tile is clicked -->
+<dialog id="proj" aria-labelledby="pTitle">
+  <div class="dlg">
+    <div class="dlg-bar">
+      <div class="dlg-glass">
+        <button class="ico" id="pPrev" type="button" aria-label="Previous project" data-aria-en="Previous project" data-aria-de="Vorheriges Projekt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="ico" id="pNext" type="button" aria-label="Next project" data-aria-en="Next project" data-aria-de="Nächstes Projekt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ico" id="pClose" type="button" aria-label="Close" data-aria-en="Close" data-aria-de="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div id="pBody"></div>
+  </div>
+</dialog>
+
+<!-- FULL-SCREEN PHOTO LIGHTBOX — opens when clicking a Gallery photo (or loaded project photo) -->
+<dialog id="lightbox" class="lb" aria-label="Photo viewer" data-aria-en="Photo viewer" data-aria-de="Fotoansicht">
+  <div class="lb-wrap">
+    <div class="lb-bar">
+      <span class="lb-count" id="lbCount">1 / 6</span>
+      <button class="ico" id="lbPrev" type="button" aria-label="Previous photo" data-aria-en="Previous photo" data-aria-de="Vorheriges Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ico" id="lbNext" type="button" aria-label="Next photo" data-aria-en="Next photo" data-aria-de="Nächstes Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ico" id="lbClose" type="button" aria-label="Close" data-aria-en="Close" data-aria-de="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="lb-stage" id="lbStage"></div>
+  </div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
