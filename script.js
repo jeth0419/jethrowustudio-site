@@ -304,8 +304,9 @@ const dlg = document.getElementById('proj');
 const body = document.getElementById('pBody');
 
 if (tiles) {
-  tiles.innerHTML = PROJECTS.map(p =>
+  tiles.innerHTML = PROJECTS.map((p, i) =>
     `<a class="tile frame"${p.light ? ' data-light' : ''} href="#${p.id}" style="--a:${p.colors[0]};--b:${p.colors[1]}">` +
+    `<span class="idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>` +
     `<span class="ph" aria-hidden="true">${icon(p.icon)}<small>images/work-${p.id}.jpg</small></span>` +
     `<img src="images/work-${p.id}.jpg" ${altAttrs(p.alt || p.title)} loading="lazy">` +
     `<span class="cap"><small>${both(p.cat)}</small><b>${both(p.title)}</b></span></a>`
@@ -322,8 +323,9 @@ if (dlg && body) {
       en: `${p.title.en} — photo ${n}`,
       de: `${p.title.de} — Foto ${n}`
     };
+    const num = `${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
     body.innerHTML =
-      `<div class="p-head"><small>${both(p.cat)}${p.when ? ' · ' + esc(p.when) : ''}</small>` +
+      `<div class="p-head"><small>${num} · ${both(p.cat)}${p.when ? ' · ' + esc(p.when) : ''}</small>` +
       `<h3 id="pTitle">${both(p.title)}</h3><p class="lead">${both(p.sum)}</p></div>` +
       (p.role ? `<dl class="meta"><div><dt>${both({ en: 'Role', de: 'Rolle' })}</dt><dd>${both(p.role)}</dd></div></dl>` : '') +
       renderVideo(p) +
