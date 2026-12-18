@@ -194,13 +194,31 @@ const updateRecUi = () => {
 };
 
 if (heroVideo) {
-  const vidReady = () => { heroVideo.classList.add('is-loaded'); updateRecUi(); };
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.playsInline = true;
+
+  const tryPlay = () => {
+    if (!heroVideo.isConnected || isPaused) return;
+    const p = heroVideo.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        /* Fallback for iOS Low Power Mode: start on first touch/click */
+        const resume = () => { if (!isPaused && heroVideo.isConnected) heroVideo.play().catch(() => {}); };
+        document.addEventListener('touchstart', resume, { once: true, passive: true });
+        document.addEventListener('click', resume, { once: true });
+      });
+    }
+  };
+  const vidReady = () => { heroVideo.classList.add('is-loaded'); if (!isPaused) tryPlay(); };
   const vidGone = () => heroVideo.remove();
+
   if (heroVideo.error) vidGone();
-  else if (heroVideo.readyState >= 2) vidReady();
   else {
-    heroVideo.addEventListener('loadeddata', vidReady, { once: true });
+    if (heroVideo.readyState >= 2) vidReady();
+    ['loadeddata', 'canplay', 'playing'].forEach(ev => heroVideo.addEventListener(ev, vidReady, { once: true }));
     heroVideo.addEventListener('error', vidGone, { once: true });
+    if (isPaused) heroVideo.pause(); else tryPlay();
   }
 }
 
